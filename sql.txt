@@ -1,0 +1,62 @@
+-- Create database
+CREATE DATABASE guidance_counseling;
+USE guidance_counseling;
+
+-- Create users table (for admin)
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create appointments table
+CREATE TABLE appointments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    phone VARCHAR(20),
+    service VARCHAR(50) NOT NULL,
+    date DATE NOT NULL,
+    time TIME NOT NULL,
+    message TEXT,
+    status ENUM('pending', 'confirmed', 'cancelled') DEFAULT 'pending',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create contacts table
+CREATE TABLE contacts (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    phone VARCHAR(20),
+    subject VARCHAR(100) NOT NULL,
+    message TEXT NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    is_read BOOLEAN DEFAULT FALSE
+);
+
+-- Create resources table
+CREATE TABLE resources (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    file_path VARCHAR(255),
+    url VARCHAR(255),
+    type ENUM('article', 'media', 'organization', 'tool') NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Insert admin user (password: admin123 - change this in production)
+INSERT INTO users (username, password, email) VALUES (
+    'admin',
+    '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
+    'admin@mindfulguidance.com'
+);
+
+-- Insert sample resources
+INSERT INTO resources (title, description, type) VALUES
+('10 Strategies for Managing Anxiety', 'Practical techniques to reduce anxiety in daily life.', 'article'),
+('Building Healthy Relationships', 'Tips for improving communication and setting boundaries.', 'article'),
+('Mindfulness for Beginners', 'A step-by-step guide to starting a mindfulness practice.', 'article');
